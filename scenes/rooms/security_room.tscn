@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b5nr6bp5ulfuf"]
+
+[ext_resource type="Script" uid="uid://da26if28ixvbg" path="res://scripts/room.gd" id="1_njkiy"]
+[ext_resource type="PackedScene" uid="uid://b425q5w3bak7j" path="res://scenes/interactable.tscn" id="2_wib36"]
+[ext_resource type="Resource" uid="uid://cd52n5u5bc7ql" path="res://items/battery.tres" id="3_v1kt8"]
+[ext_resource type="PackedScene" uid="uid://bfifqcsbhyt2q" path="res://scenes/Player.tscn" id="6_iuj5s"]
+
+[node name="Room" type="Node2D" unique_id=1470432543]
+script = ExtResource("1_njkiy")
+divider = false
+floor_color = Color(0.3815994, 0.1444444, 0.1174478, 1)
+wall_color = Color(0.19558823, 0.11097176, 0.10328173, 1)
+
+[node name="Battery" parent="." unique_id=90583659 instance=ExtResource("2_wib36")]
+position = Vector2(480, 176)
+display_name = "battery"
+size = Vector2(16, 16)
+give_item = ExtResource("3_v1kt8")
+sets_temp_flag = "security_locked"
+
+[node name="ExitDoor" parent="." unique_id=512546086 instance=ExtResource("2_wib36")]
+position = Vector2(112, 304)
+display_name = "Exit"
+prompt = "Leave"
+color = Color(0.26133576, 0.1297389, 0.049812824, 1)
+target_room = "res://scenes/rooms/room.tscn"
+target_spawn = "FromSecurity"
+blocked_temp_flag = "security_locked"
+
+[node name="Player" parent="." unique_id=1096935651 instance=ExtResource("6_iuj5s")]
+position = Vector2(96, 176)
+
+[node name="FromStart" type="Marker2D" parent="." unique_id=1566390186]
+position = Vector2(112, 256)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cd52n5u5bc7ql"]
+
+[ext_resource type="Texture2D" uid="uid://b6387islecnua" path="res://assets/battery.png" id="1_cqiva"]
+[ext_resource type="Script" uid="uid://bau14lslx523d" path="res://scripts/item_data.gd" id="1_spau2"]
+
+[resource]
+script = ExtResource("1_spau2")
+id = "battery"
+display_name = "Battery"
+color = Color(0.16932914, 0.8624754, 3.85046e-07, 1)
+icon = ExtResource("1_cqiva")
+metadata/_custom_type_script = "uid://bau14lslx523d"

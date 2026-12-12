@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://cc0cuhgladgx"]
+
+[ext_resource type="Script" uid="uid://da26if28ixvbg" path="res://scripts/room.gd" id="1_xlkwu"]
+[ext_resource type="PackedScene" uid="uid://b425q5w3bak7j" path="res://scenes/interactable.tscn" id="2_1fuux"]
+[ext_resource type="PackedScene" uid="uid://bfifqcsbhyt2q" path="res://scenes/Player.tscn" id="2_s7o37"]
+[ext_resource type="Resource" uid="uid://cxmlhrtiykls4" path="res://items/fuse.tres" id="3_i8kcg"]
+[ext_resource type="Resource" uid="uid://cd7ps4sqxrbbq" path="res://items/key.tres" id="3_rd4w8"]
+[ext_resource type="Texture2D" uid="uid://dcdeii27r50lp" path="res://assets/core.png" id="5_1m0bn"]
+[ext_resource type="Resource" uid="uid://m4x4ch0prqsw" path="res://items/toolbox.tres" id="5_i8kcg"]
+[ext_resource type="Resource" uid="uid://cusrl77s0aail" path="res://items/crowbar.tres" id="6_a1uh7"]
+[ext_resource type="Texture2D" uid="uid://c888xo8by4ibj" path="res://assets/switch_off.png" id="8_c7djm"]
+[ext_resource type="Script" uid="uid://t100f84ir4ip" path="res://scripts/plate.gd" id="8_w2a3g"]
+[ext_resource type="Texture2D" uid="uid://cfmn51jqsxnuv" path="res://assets/switch_on.png" id="9_gbkeq"]
+[ext_resource type="Texture2D" uid="uid://bbmaoaal8l3m0" path="res://assets/security_closed.png" id="11_ju88f"]
+[ext_resource type="Texture2D" uid="uid://bf54kyeu8x1q2" path="res://assets/panel_closed.png" id="11_vk2vc"]
+[ext_resource type="Texture2D" uid="uid://ct3dde08gs8x1" path="res://assets/panel_open.png" id="12_a8prt"]
+[ext_resource type="Texture2D" uid="uid://dxalvk1667niq" path="res://assets/garage_closed.png" id="12_dfhby"]
+[ext_resource type="Texture2D" uid="uid://b1o2hkknk6iji" path="res://assets/security_open.png" id="12_jycyc"]
+[ext_resource type="Texture2D" uid="uid://bkr8gu8uf2f3" path="res://assets/garage_open.png" id="13_vk2vc"]
+[ext_resource type="Texture2D" uid="uid://5ndic3mm03mr" path="res://assets/generator.png" id="14_a8prt"]
+[ext_resource type="Texture2D" uid="uid://dnqrfu6newoyj" path="res://assets/vault_closed.png" id="17_o8010"]
+[ext_resource type="Texture2D" uid="uid://d2varnkb55v0e" path="res://assets/vault_open.png" id="18_bevgu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p5707"]
+load_path = "res://.godot/imported/crate.png-b083c7143ec8103676df154d007e744f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u8r6a"]
+load_path = "res://.godot/imported/crate_open.png-2d32791549c0544bbf49f87a313d3c6d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dfhby"]
+load_path = "res://.godot/imported/fuse_slot.png-af588626170dc62501829f3aee2cc934.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vk2vc"]
+load_path = "res://.godot/imported/fuse_slot_filled.png-449c4440dc652407927bc8de7fa43349.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a8prt"]
+load_path = "res://.godot/imported/fuse_box.png-cc929905a18bbd70b63f9f34047a7054.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1m0bn"]
+load_path = "res://.godot/imported/guard.png-75d5c74613a4f44e8538431608437586.ctex"
+
+[node name="Room" type="Node2D" unique_id=1470432543]
+script = ExtResource("1_xlkwu")
+
+[node name="Plate" type="Node2D" parent="." unique_id=1109119598]
+position = Vector2(560, 190)
+script = ExtResource("8_w2a3g")
+
+[node name="Crate" parent="." unique_id=2026476757 instance=ExtResource("2_1fuux")]
+position = Vector2(470, 200)
+display_name = "Crate"
+prompt = "Open"
+texture = SubResource("CompressedTexture2D_p5707")
+opened_texture = SubResource("CompressedTexture2D_u8r6a")
+required_item = "crowbar"
+missing_item_message = "Its nailed shut...Maybe try a crowbar?"
+story_id = "crate"
+
+[node name="FuseSlot" parent="." unique_id=1505456457 instance=ExtResource("2_1fuux")]
+position = Vector2(480, 60)
+display_name = "Fuse Slot "
+prompt = "Insert"
+texture = SubResource("CompressedTexture2D_dfhby")
+opened_texture = SubResource("CompressedTexture2D_vk2vc")
+message = "The fuse clicks in to place"
+requires_flag = "fusebox_open"
+locked_message = "Open the fuse box first."
+sets_flag = "fuse_in"
+required_item = "fuse"
+missing_item_message = "You need a fuse"
+consume_item = true
+
+[node name="FuseBox" parent="." unique_id=1406990952 instance=ExtResource("2_1fuux")]
+position = Vector2(432, 60)
+display_name = "Fuse Box"
+prompt = "Open"
+texture = SubResource("CompressedTexture2D_a8prt")
+message = "You open the fuse box."
+requires_flag = "generator_charged"
+locked_message = "The panel is dead. Power the geneator"
+sets_flag = "fusebox_open"
+required_item = "toolbox"
+
+[node name="Fuse" parent="." unique_id=1381365285 instance=ExtResource("2_1fuux")]
+position = Vector2(432, 272)
+size = Vector2(16, 16)
+interact_distance = 40.0
+give_item = ExtResource("3_i8kcg")
+shown_while_temp_flag = "plate_active"
+
+[node name="Anomaly" parent="." unique_id=859778513 instance=ExtResource("2_1fuux")]
+position = Vector2(544, 272)
+display_name = "Anomaly Core"
+prompt = "Use"
+color = Color(0.75858384, 0.34621626, 0.7316088, 1)
+texture = ExtResource("5_1m0bn")
+requires_flag = "fuse_in"
+locked_message = "Not enough power, yet..."
+sets_flag = "finale_start"
+story_id = "core"
+
+[node name="Guard" parent="." unique_id=1952601881 instance=ExtResource("2_1fuux")]
+position = Vector2(280, 176)
+display_name = "Guard"
+prompt = "Talk"
+color = Color(0.49485666, 0.003213594, 0.915795, 1)
+texture = SubResource("CompressedTexture2D_1m0bn")
+locked_message = ""
+sets_flag = "guard_talked"
+drifts = true
+
+[node name="Key" parent="." unique_id=1311854389 instance=ExtResource("2_1fuux")]
+position = Vector2(96, 256)
+display_name = "Key"
+size = Vector2(16, 16)
+give_item = ExtResource("3_rd4w8")
+drifts = true
+
+[node name="Toolbox" parent="." unique_id=2109526526 instance=ExtResource("2_1fuux")]
+position = Vector2(256, 256)
+size = Vector2(16, 16)
+give_item = ExtResource("5_i8kcg")
+drifts = true
+
+[node name="Crowbar" parent="." unique_id=219738034 instance=ExtResource("2_1fuux")]
+position = Vector2(256, 96)
+size = Vector2(16, 16)
+give_item = ExtResource("6_a1uh7")
+drifts = true
+
+[node name="PowerSwitch" parent="." unique_id=1002885895 instance=ExtResource("2_1fuux")]
+position = Vector2(176, 272)
+display_name = "Power Switch"
+prompt = "Flip "
+texture = ExtResource("8_c7djm")
+opened_texture = ExtResource("9_gbkeq")
+message = "Power restored"
+sets_flag = "security_power"
+
+[node name="SecurityPanel" parent="." unique_id=1779163929 instance=ExtResource("2_1fuux")]
+position = Vector2(176, 80)
+display_name = "Security Panel"
+prompt = "Open garage door"
+texture = ExtResource("11_vk2vc")
+opened_texture = ExtResource("12_a8prt")
+message = "Garege door opened"
+requires_flag = "guard_talked"
+locked_message = "Access denied. Ask the guard first."
+sets_flag = "garage_open"
+
+[node name="Player" parent="." unique_id=1096935651 instance=ExtResource("2_s7o37")]
+position = Vector2(96, 176)
+
+[node name="GarageDoor" parent="." unique_id=530669564 instance=ExtResource("2_1fuux")]
+position = Vector2(368, 176)
+display_name = "Garage Door"
+prompt = ""
+color = Color(0.6052203, 0.11219395, 0, 1)
+texture = ExtResource("12_dfhby")
+opened_texture = ExtResource("13_vk2vc")
+open_flag = "garage_open"
+
+[node name="Generator" parent="." unique_id=1453211032 instance=ExtResource("2_1fuux")]
+position = Vector2(512, 112)
+display_name = "Generator"
+prompt = "Start generator"
+color = Color(0, 0.8020547, 0.2801976, 1)
+texture = ExtResource("14_a8prt")
+message = "Generator started"
+requires_flag = "garage_open"
+sets_flag = "generator_on"
+required_item = "battery"
+missing_item_message = "It needs power."
+consume_item = true
+
+[node name="FromSecurity" type="Marker2D" parent="." unique_id=1387789855]
+position = Vector2(112, 100)
+
+[node name="SecurityRoom" parent="." unique_id=1580427380 instance=ExtResource("2_1fuux")]
+position = Vector2(112, 48)
+display_name = "SecurityRoom"
+prompt = "Enter"
+color = Color(0.41375032, 0.26392373, 0, 1)
+texture = ExtResource("11_ju88f")
+opened_texture = ExtResource("12_jycyc")
+requires_flag = "security_power"
+locked_message = "No power. Find the switch"
+open_flag = "security_power"
+required_item = "key"
+missing_item_message = "Locked. You need the key."
+target_room = "res://scenes/rooms/security_room.tscn"
+target_spawn = "FromStart"
+
+[node name="VaultDoor" parent="." unique_id=123723929 instance=ExtResource("2_1fuux")]
+position = Vector2(432, 272)
+display_name = "Vault"
+prompt = "Inspect"
+color = Color(0.297985, 0.4486488, 0.57558686, 1)
+size = Vector2(64, 64)
+texture = ExtResource("17_o8010")
+opened_texture = ExtResource("18_bevgu")
+texture_scale = 2.0
+message = "Locked tight. There is presure plate some where"
+stays_solid = true
+open_temp_flag = "plate_active"

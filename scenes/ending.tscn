@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://3gei5onr3c2r"]
+
+[ext_resource type="Script" uid="uid://deprexoxrw6g" path="res://scripts/ending.gd" id="1_mqjok"]
+
+[node name="Ending" type="Control" unique_id=1884546791]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_mqjok")
