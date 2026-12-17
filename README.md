@@ -1,21 +1,20 @@
 Loop 11
 
-A story/puzzle game about time travel, where you solve puzzles with the help of your past selves.
+A story/puzzle game about time travel, where you solve puzzles with the help of your past actions
 
 <img width="1142" height="635" alt="Ekran görüntüsü 2026-12-17 215921" src="https://github.com/user-attachments/assets/fa3c0435-6564-42b7-a7f1-537aa964aabf" />
-
 
 Play
 
 https://gkaslan.itch.io/loop-11
 
-No installation required, it runs directly in the browser. Use the button in the bottom right corner for fullscreen.
+You can play on your browser
 
 Story
 
-You are a time detective trapped inside a mansion. The only way out is to find the anomaly hidden within it. All you have is 11 loops and a limited amount of time in each one.
+You are a time detective trapped inside a mansion. Your goal is to find the anomaly and repair the time. 
 
-The game also includes a story section, but the narrative stays light and never gets in the way of the puzzles.
+The game also has a story so you can check out there
 
 How to Play
 
@@ -25,30 +24,26 @@ Use your ghosts to do things you can't do alone: let one hold a switch while you
 
 - You have 11 Loops in total, and the progress bar at the top tracks them.
 - Your inventory has 4 slots for items such as the key, crowbar, and toolbox.
-- Items and interactive objects (doors, panels, switches, the generator, the vault, and more) are all pieces of the puzzles.
+- Each time you create a new loop the time starts malfunctioning
 
 Controls
 
- Key | Action 
-
- **W A S D** | Move 
- **E** | Interact (pick up, use, talk) 
- **R** | Reset the time loop 
- **H** | Hint 
+ W A S D: Move 
+ E: Interact
+ R: Reset the loop 
+ H: Hint 
 
 Features
 
-- Ghost-based time loop mechanic
-- 11 loops of puzzles and story
-- Inventory system
-- Per-loop objectives and countdown timer
-- Pixel art visuals
-- Playable in the browser
+- Ghosts of your past.
+- 11 time loops
+- 4 slot Inventory
+- A timer
+- Pixel art
 
-Built With
+Language
 
-- **Engine:** [Godot](https://godotengine.org/) (web export)
-- **Language:** GDScript
+Gd Script
 
 Credits
 
