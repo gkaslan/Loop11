@@ -2,7 +2,8 @@ Loop 11
 
 A story/puzzle game about time travel, where you solve puzzles with the help of your past selves.
 
-![Loop 11 gameplay](screenshots/gameplay.png)
+<img width="1142" height="635" alt="Ekran görüntüsü 2026-12-17 215921" src="https://github.com/user-attachments/assets/fa3c0435-6564-42b7-a7f1-537aa964aabf" />
+
 
 Play
 
